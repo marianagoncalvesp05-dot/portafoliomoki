@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="220" height="70">
+  <!-- Imperdible metálico -->
+  <defs>
+    <linearGradient id="p-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F4F2"/><stop offset=".35" stop-color="#B9B9B6"/><stop offset=".6" stop-color="#7C7C79"/><stop offset="1" stop-color="#D8D8D5"/>
+    </linearGradient>
+    <linearGradient id="p-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A5A58"/><stop offset=".5" stop-color="#1E1E1D"/><stop offset="1" stop-color="#3C3C3A"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M30 24 L 180 20" stroke="#111" stroke-width="7" opacity=".25" transform="translate(2 4)"/>
+    <path d="M30 46 L 186 36" stroke="#111" stroke-width="7" opacity=".25" transform="translate(2 4)"/>
+    <path d="M30 24 L 180 20" stroke="url(#p-metal)" stroke-width="5"/>
+    <path d="M30 46 L 186 36" stroke="url(#p-metal)" stroke-width="5"/>
+    <path d="M30 24 C 8 24, 8 46, 30 46" stroke="url(#p-metal)" stroke-width="5"/>
+    <circle cx="22" cy="35" r="6" stroke="url(#p-metal)" stroke-width="4"/>
+  </g>
+  <path d="M176 12 h 26 a 8 8 0 0 1 8 8 v 18 a 8 8 0 0 1 -8 8 h -26 a 6 6 0 0 1 -6 -6 v -22 a 6 6 0 0 1 6 -6 z" fill="url(#p-cap)" stroke="#0A0A0A" stroke-width="1.5"/>
+  <path d="M178 16 h 20" stroke="#8A8A86" stroke-width="2" stroke-linecap="round"/>
+</svg>

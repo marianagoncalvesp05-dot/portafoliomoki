@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Estrella de tinta con borde gastado (risografía) -->
+  <defs>
+    <filter id="s-rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+    </filter>
+    <filter id="s-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.32"/>
+      <feComposite in="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#s-rough)">
+    <path filter="url(#s-ink)" fill="currentColor" d="M100 6 L 116 66 L 178 40 L 136 92 L 194 124 L 130 132 L 142 194 L 100 146 L 58 194 L 70 132 L 6 124 L 64 92 L 22 40 L 84 66 Z"/>
+  </g>
+</svg>

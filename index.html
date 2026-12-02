@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mariana Goncalves · Diseño gráfico</title>
+<meta name="description" content="Portafolio de Mariana Goncalves, diseñadora gráfica enfocada en la experimentación editorial: branding, diseño editorial, identidad visual y portadas musicales.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Rock+Salt&family=Space+Mono:wght@400;700&display=swap">
+<link rel="preload" as="image" href="assets/moky/moky-3d.png">
+<link rel="stylesheet" href="assets/css/main.css?v=r4b">
+<!--
+  MARIANA GONCALVES · THE LIVING CREATIVE ARCHIVE
+  · Textos (ES/EN) y proyectos: assets/js/content.js
+  · Estilos: assets/css/main.css   · Interacción: assets/js/app.js
+  · Recursos gráficos propios: assets/svg/ (ver README.md)
+-->
+</head>
+<body>
+<a class="skip" href="#work" data-i18n="skip">Saltar a los proyectos</a>
+
+<!-- ============================ NAVEGACIÓN ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__mark" href="#top" data-i18n-aria="nav.home" aria-label="Mariana Goncalves, ir al inicio">MG</a>
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__link" href="#work" data-i18n="nav.work">Proyectos</a>
+      <a class="nav__link" href="#about" data-i18n="nav.about">Sobre mí</a>
+      <a class="nav__link" href="#contact" data-i18n="nav.contact">Contacto</a>
+      <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="nav__cta" href="#contact" data-i18n="nav.cta">Escríbeme</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menú</button>
+    </nav>
+  </div>
+</header>
+
+<div class="menu" id="menu" inert>
+  <button class="menu__close" type="button" data-i18n="nav.close">Cerrar menú</button>
+  <a href="#work" data-i18n="nav.work">Proyectos</a>
+  <a href="#about" data-i18n="nav.about">Sobre mí</a>
+  <a href="#contact" data-i18n="nav.contact">Contacto</a>
+</div>
+
+<main id="main">
+
+<!-- ============================ INICIO ============================ -->
+<section class="sec hero" id="top" data-theme="dark" data-section="hero">
+  <!-- Fondo vivo: semitono impreso + lienzo donde se puede rayar (debajo de todo el contenido) -->
+  <div class="hero__halftone" aria-hidden="true"></div>
+  <canvas class="hero__ink" id="hero-ink" aria-hidden="true"></canvas>
+
+  <div class="wrap lane hero__in" id="hero-in">
+    <p class="kicker hero__kicker" data-i18n="hero.kicker">Portafolio · Selección de trabajos</p>
+    <p class="hero__drawhint hand" id="hero-drawhint" aria-hidden="true"></p>
+
+    <!-- Escenario: espacio libre reservado para la cabeza de Moky y su bocadillo -->
+    <div class="hero__stage" aria-hidden="true">
+      <svg class="hero__loops" viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M60 170 C 20 120, 70 40, 150 50 C 240 62, 250 160, 170 170 C 100 178, 110 90, 180 92 C 230 94, 236 140, 196 146 M 260 60 C 300 20, 370 40, 360 100 C 352 150, 300 160, 290 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="moky-doodles" id="moky-doodles" viewBox="0 0 120 110"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M70 64 L 32 40"/><path d="M78 46 L 58 8"/><path d="M62 78 L 14 76"/></g><path d="M100 18 l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="currentColor"/></svg>
+      <div class="obj o-ransom" data-drag data-depth="14">
+        <span class="scrib scrib--ball" aria-hidden="true"></span><div class="ransom"><div class="ransom__rows" id="ransom"></div><p class="ransom__cap" data-i18n="hero.ransomCap">Archivo creativo vivo</p></div>
+      </div>
+    </div>
+
+    <h1 class="hero__title" id="hero-title" aria-label="Mariana Goncalves">
+      <span class="line l1" aria-hidden="true">MARIANA</span>
+      <span class="line l2" aria-hidden="true">GONCALVES</span>
+    </h1>
+    <!-- Tapadera única detrás del nombre: oculta el cuerpo de Moky sin juntas -->
+    <div class="hero__occluder" id="hero-occ" aria-hidden="true"></div>
+
+    <!-- Moky detrás del nombre: el cuerpo queda tapado por las letras -->
+    <div class="moky-peek" id="moky-peek">
+      <button class="moky-puppet" id="moky-hero" type="button" data-i18n-aria="moky.heroAria" aria-label="Moky asomado detrás del nombre. Pulsa para escuchar una frase.">
+        <span class="pp-bob"><span class="pp-layer"><img src="assets/moky/moky-3d.png" alt="" width="826" height="1291" draggable="false"></span></span>
+      </button>
+    </div>
+    <!-- Punta de la cola por delante de las letras -->
+    <div class="moky-peek moky-peek--front" id="moky-peek-front" aria-hidden="true">
+      <div class="moky-puppet" id="moky-hero-front">
+        <span class="pp-bob"><span class="pp-layer pp-tail"><img src="assets/moky/moky-3d.png" alt="" width="826" height="1291" draggable="false"></span></span>
+      </div>
+    </div>
+    <p class="hero-say" id="hero-say" role="status" aria-live="polite"></p>
+
+    <div class="hero__intro">
+      <p class="hero__desc" data-i18n="hero.desc">Soy diseñadora gráfica enfocada en la experimentación editorial. Ayudo a marcas a transformar sus ideas en lenguajes visuales con identidad propia.</p>
+      <div class="hero__ctas">
+        <a class="cta cta--solid" href="#work"><span data-i18n="hero.ctaWork">Ver proyectos</span>
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1.5 8.5 7 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cta cta--line" href="#contact"><span data-i18n="hero.ctaContact">Escríbeme</span>
+          <svg class="scribble draw" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 11, 120 5 S 180 4, 198 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Objetos sobre la mesa: se pueden mover con el ratón y reaccionan al tocarlos -->
+    <div class="obj o-hello" data-drag data-depth="10" aria-hidden="true">
+      <span class="tape" style="left:-14px;top:8px;transform:rotate(-38deg);width:56px"></span>
+      <span class="scrib scrib--hatch" aria-hidden="true"></span><div class="hello"><p class="hello__top">HOLA</p><p class="hello__sub" data-i18n="hero.hello">Hola · me llamo</p><p class="hello__name">Mariana :)</p></div>
+    </div>
+    <div class="hero__foot" aria-hidden="true">
+      <!-- 1 · El origen: la flecha apunta a Moky -->
+      <div class="obj o-note" data-depth="6">
+        <div class="note">
+          <svg class="draw" viewBox="0 0 70 60"><path d="M8 54 C 4 30, 20 12, 52 8 M40 2 L 54 8 L 44 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hand" data-i18n="hero.note">esto empezó con un garabato</span>
+        </div>
+      </div>
+      <!-- 2 · El archivo final (que nunca es final) -->
+      <div class="foot-files">
+        <div class="obj o-file" data-drag data-act="file" data-depth="12">
+          <span class="tape" style="left:38%;top:-11px;transform:rotate(-4deg)"></span>
+          <div class="file"><b>FILE ▸</b><span id="file-name">final_final_ahora_sí.ai</span></div>
+        </div>
+        <div class="obj o-final" data-drag data-act="final" data-depth="16">
+          <div class="final"><span>Fi</span><span>Na</span><span id="final-l">L?</span></div>
+        </div>
+      </div>
+      <!-- 3 · La paleta de la casa (clic: copia el color) -->
+      <div class="obj o-swatch" data-drag data-depth="8">
+        <div class="swatches">
+          <p class="swatches__t">MG · <span data-i18n="hero.palette">Paleta</span></p>
+          <div class="swatches__row">
+            <span class="chip" data-hex="#D4FF00" style="--c:#D4FF00"><b>ACID</b>D4FF00</span>
+            <span class="chip" data-hex="#FF3035" style="--c:#FF3035"><b>RED</b>FF3035</span>
+            <span class="chip" data-hex="#F4F1EA" style="--c:#F4F1EA"><b>PAPER</b>F4F1EA</span>
+            <span class="chip" data-hex="#111111" style="--c:#111111"><b>INK</b>111111</span>
+          </div>
+          <p class="swatches__msg" id="swatch-msg"></p>
+        </div>
+      </div>
+      <span class="obj o-star star" data-drag data-act="spin" data-depth="18"></span>
+      <!-- 4 · Quién soy, prendido con un imperdible -->
+      <div class="obj o-pin" data-drag data-depth="9">
+        <div class="tag-pin">
+          <img class="tag-pin__pin" src="assets/svg/safety-pin.svg" alt="" width="220" height="70">
+          <div class="tag-pin__card"><p class="tag-pin__no">MG · Nº 01</p><p class="tag-pin__role" data-i18n="hero.tagRole">Diseñadora gráfica</p><p class="tag-pin__line" data-i18n="hero.tagLine">donde las ideas toman forma</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cinta de disciplinas (Moky pasa por detrás) -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+<p class="sr-only" id="marquee-sr"></p>
+
+<!-- ============================ PROYECTOS ============================ -->
+<section class="sec work" id="work" data-theme="light" data-section="work" aria-labelledby="work-title">
+  <div class="wrap lane">
+    <header class="work__head">
+      <div>
+        <p class="kicker" data-i18n="work.kicker">02 — El archivo</p>
+        <h2 class="display work__title" id="work-title" data-i18n-html="work.title" style="margin-top:22px">Proyectos <em>seleccionados</em></h2>
+      </div>
+      <div>
+        <p class="work__lead" data-i18n="work.lead">Cuatro casos, cuatro maneras de resolver. Abre cualquiera para ver el proyecto completo.</p>
+        <p class="work__note" aria-hidden="true">
+          <svg class="draw" viewBox="0 0 60 32"><path d="M4 6 C 18 30, 40 30, 54 16 M46 10 L 55 15 L 49 25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hand" data-i18n="work.note">sí, tengo demasiadas capas</span>
+        </p>
+        <div class="banana-spot banana-spot--work" data-banana-spot="work"></div>
+      </div>
+    </header>
+    <ol class="projects" id="projects"></ol>
+  </div>
+</section>
+
+<!-- ============================ SOBRE MÍ ============================ -->
+<section class="sec about" id="about" data-theme="dark" data-section="about" aria-labelledby="about-title">
+  <div class="wrap lane about__grid">
+    <div class="about__desk">
+<!-- Detrás del carnet: hojas arrancadas de cuaderno y un rayón -->
+<div class="scrap scrap--b" aria-hidden="true"></div>
+<span class="scrib scrib--ball scrib--cred" aria-hidden="true"></span>
+<figure class="cred" id="cred">
+        <img src="assets/credencial.png" width="652" height="1100" loading="lazy" decoding="async" data-i18n-alt="about.cardAlt" alt="Credencial de Mariana Goncalves: Graphic Designer. Origen: Caracas, Venezuela. Misión: convertir ideas en impacto visual.">
+      <!-- "esa soy yo": la flecha señala la foto del carnet -->
+      <p class="me-note" aria-hidden="true">
+        <span class="hand" data-i18n="about.me">esa soy yo</span>
+        <svg class="draw" viewBox="0 0 90 70"><path d="M6 10 C 40 4, 76 22, 80 58 M68 46 L 80 60 L 88 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+      </figure>
+
+      <div class="ficha deco" aria-hidden="true">
+        <span class="tape" style="left:42%;top:-12px;transform:rotate(3deg)"></span>
+        <p class="ficha__t"><span data-i18n="about.fichaT">Ficha</span><span>Nº 03</span></p>
+        <ul>
+          <li data-n="01"><span><span data-i18n="about.f1l">Nombre</span>: <b>Mariana Goncalves</b></span></li>
+          <li data-n="02"><span><span data-i18n="about.f2l">Oficio</span>: <b data-i18n="about.f2">Diseñadora gráfica</b></span></li>
+          <li data-n="03"><span><span data-i18n="about.f3l">Base</span>: <b>Caracas, VE</b></span></li>
+          <li data-n="04"><span><span data-i18n="about.f4l">Usa</span>: <b>Ai · Ps · Id</b></span></li>
+        </ul>
+        <!-- El sello va sobre la ficha: el expediente queda "sellado" -->
+        <svg class="stamp stamp--ficha" viewBox="0 0 120 120">
+          <defs><path id="stamp-about" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text><textPath href="#stamp-about" data-i18n="about.stamp">HECHO EN CARACAS ✶ VZLA ✶ 2026 ✶</textPath></text>
+          <path d="M60 41 l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="barcode-strip deco" aria-hidden="true"><i></i><span data-i18n="about.barcode">MG · Archivo creativo</span></div>
+      <!-- Stickers de oficio -->
+      <div class="sticker-keys deco" data-drag data-act="wiggle" aria-hidden="true">
+        <span class="key">Ctrl</span><span class="plus">+</span><span class="key">Z</span>
+        <small data-i18n="about.ctrlz">no funciona en la vida real</small>
+      </div>
+      <div class="sticker-layers deco" data-drag data-act="wiggle" aria-hidden="true">
+        <svg viewBox="0 0 60 46"><path d="M30 4 56 16 30 28 4 16z" fill="#FF8FD6" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 24 30 34 52 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 32 30 42 52 32" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <span data-i18n="about.layers">¿otra capa?</span>
+      </div>
+<div class="sticker-star deco" data-drag data-act="spin" aria-hidden="true">
+  <svg viewBox="0 0 140 136"><path d="M70 8 L86 48 L131 50 L96 78 L108 123 L70 98 L32 123 L44 78 L9 50 L54 48 Z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M70 8 L86 48 L131 50 L96 78 L108 123 L70 98 L32 123 L44 78 L9 50 L54 48 Z" fill="#FFC93C" stroke="#111" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#6B1F2A" stroke-width="4"><circle cx="58" cy="64" r="9"/><circle cx="82" cy="64" r="9"/><path d="M67 63q3-3 6 0"/></g><circle cx="58" cy="65" r="2.6" fill="#111"/><circle cx="82" cy="65" r="2.6" fill="#111"/><path d="M60 82q10 9 20 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<div class="banana-spot banana-spot--desk" data-banana-spot="about"></div>
+    </div>
+
+    <div class="about__copy">
+      <p class="kicker" data-i18n="about.kicker">03 — Sobre mí</p>
+      <h2 class="display about__title" id="about-title"><span data-i18n="about.title">Sobre mí</span><span class="star" aria-hidden="true"></span></h2>
+      <div class="about__text">
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <p data-i18n="about.p3"></p>
+      </div>
+      <blockquote class="quote">
+        <span class="hand" data-i18n="about.quote">No solo hago que las cosas se vean bien. Hago que signifiquen algo.</span>
+        <svg class="draw" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 4, 120 16, 190 9 S 300 6, 356 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </blockquote>
+      <div class="about__cols">
+        <div>
+          <h3 class="label about__label" data-i18n="about.disc">Disciplinas</h3>
+          <ol class="disc">
+            <li><b data-i18n="about.d1">Branding</b><span>01</span></li>
+            <li><b data-i18n="about.d2">Diseño editorial</b><span>02</span></li>
+            <li><b data-i18n="about.d3">Identidad visual</b><span>03</span></li>
+            <li><b data-i18n="about.d4">Dirección de arte</b><span>04</span></li>
+            <li><b data-i18n="about.d5">Portadas musicales</b><span>05</span></li>
+            <li><b data-i18n="about.d6">Sistemas visuales</b><span>06</span></li>
+            <li><b data-i18n="about.d7">Experimentación gráfica</b><span>07</span></li>
+          </ol>
+        </div>
+        <div class="about__side">
+          <h3 class="label about__label" data-i18n="about.tools">Herramientas</h3>
+          <ul class="tools">
+            <li><abbr title="Adobe Illustrator">Ai</abbr></li>
+            <li><abbr title="Adobe Photoshop">Ps</abbr></li>
+            <li><abbr title="Adobe InDesign">Id</abbr></li>
+          </ul>
+          <dl class="facts">
+            <div><dt class="label" data-i18n="about.baseLabel">Base</dt><dd data-i18n="about.base">Caracas, Venezuela</dd></div>
+            <div><dt class="label" data-i18n="about.statusLabel">Estado</dt><dd><span class="live" data-i18n="about.status">Disponible para proyectos</span></dd></div>
+          </dl>
+          <p class="about__note" aria-hidden="true"><span class="hand" data-i18n="about.note">un poquito de caos también es parte del proceso</span></p>
+          <div class="banana-spot banana-spot--side" data-banana-spot="about-2"></div>
+        </div>
+      </div>
+    </div>
+<!-- Más mesa de trabajo: stickers de oficio y otra banana -->
+<div class="about__more" aria-hidden="true">
+<div class="sticker-produce deco" data-drag data-act="peel">
+        <!-- Etiqueta de fruta: 4011 es el código real (PLU) de las bananas -->
+        <svg viewBox="0 0 200 168">
+          <defs>
+            <path id="produce-top" d="M33 92 A67 45 0 0 1 167 92"/>
+            <path id="produce-bot" d="M20 92 A80 57 0 0 0 180 92"/>
+          </defs>
+          <g stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+            <path d="M100 32 C 90 10, 66 6, 52 16 C 62 30, 84 36, 100 32 Z" fill="#2E8B3E"/>
+            <path d="M100 32 C 110 8, 136 4, 150 14 C 140 28, 118 36, 100 32 Z" fill="#3BA34B"/>
+          </g>
+          <path d="M100 32 C 92 20, 76 14, 62 16 M100 32 C 108 18, 124 12, 140 14" fill="none" stroke="#1E5E28" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="100" cy="92" rx="92" ry="68" fill="#fff"/>
+          <ellipse cx="100" cy="92" rx="86" ry="62" fill="#2440D8"/>
+          <ellipse cx="100" cy="92" rx="62" ry="40" fill="#FFC93C"/>
+          <ellipse cx="100" cy="92" rx="62" ry="40" fill="none" stroke="#111" stroke-width="2.2"/>
+          <text class="produce__ring"><textPath href="#produce-top" startOffset="50%" text-anchor="middle">MOKY'S BANANAS</textPath></text>
+          <text class="produce__ring produce__ring--s"><textPath href="#produce-bot" startOffset="50%" text-anchor="middle" data-i18n="about.produce">IDEAS FRESCAS · CARACAS</textPath></text>
+          <text class="produce__plu" x="100" y="77" text-anchor="middle">PLU</text>
+          <text class="produce__num" x="100" y="106" text-anchor="middle">#4011</text>
+          <path transform="translate(26 93)" d="M0 -6 l1.8 4.2 4.5 .4-3.4 2.9 1.1 4.4-4-2.4-4 2.4 1.1-4.4-3.4-2.9 4.5-.4z" fill="#FFC93C"/><path transform="translate(174 93)" d="M0 -6 l1.8 4.2 4.5 .4-3.4 2.9 1.1 4.4-4-2.4-4 2.4 1.1-4.4-3.4-2.9 4.5-.4z" fill="#FFC93C"/>
+        </svg>
+      </div>
+<div class="sticker-caution deco" data-drag data-act="wiggle">
+  <div class="caution__in"></div>
+  <div class="caution__txt"><b data-i18n="about.caution1">OJO</b><svg viewBox="0 0 40 40"><path d="M20 4 L30 20 L20 36 L10 20 Z" fill="#111"/><circle cx="20" cy="20" r="3.4" fill="#FFC93C"/><path d="M20 23 V34" stroke="#FFC93C" stroke-width="2"/></svg><span data-i18n="about.caution2">diseñadora trabajando</span></div>
+</div>
+<div class="sticker-exit deco" data-drag data-act="exit">
+  <span class="exit__t" data-i18n="about.exit">SALIDA</span>
+  <svg viewBox="0 0 24 30"><path d="M12 3 V25 M4 17 L12 26 L20 17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <small data-i18n="about.exitTo">a contacto</small>
+</div>
+  <div class="sticker-bezier deco" data-drag data-act="wiggle">
+    <span class="tape" style="left:40%;top:-11px;transform:rotate(-3deg)"></span>
+    <svg viewBox="0 0 180 104"><g fill="none" stroke="#111" stroke-linecap="round"><path d="M16 88 C 44 8, 124 8, 164 78" stroke-width="3.2"/><path d="M16 88 L 44 8 M164 78 L 124 8" stroke-width="1.4" stroke-dasharray="3 4"/></g><rect x="11" y="83" width="10" height="10" fill="#fff" stroke="#111" stroke-width="2"/><rect x="159" y="73" width="10" height="10" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="44" cy="8" r="5" fill="#D4FF00" stroke="#111" stroke-width="2"/><circle cx="124" cy="8" r="5" fill="#D4FF00" stroke="#111" stroke-width="2"/></svg>
+    <p data-i18n="about.bezier">café + curvas Bézier</p>
+  </div>
+  <svg class="doodle-stars deco" viewBox="0 0 130 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10 l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/><path d="M84 30 l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><path d="M112 6 l2 6 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg>
+  <div class="banana-spot banana-spot--more" data-banana-spot="about-3"></div>
+</div>
+  </div>
+</section>
+
+<!-- ============================ CONTACTO ============================ -->
+<section class="sec contact" id="contact" data-theme="light" data-section="contact" aria-labelledby="contact-title">
+  <div class="wrap lane contact__in">
+    <p class="kicker" data-i18n="contact.kicker">04 — Contacto</p>
+    <h2 class="display contact__title" id="contact-title" data-i18n-html="contact.title"></h2>
+    <p class="contact__lead" data-i18n="contact.lead"></p>
+
+    <div class="contact__grid">
+      <div>
+        <div class="channel">
+          <p class="label channel__label" data-i18n="contact.emailLabel">Correo</p>
+          <span class="channel__mark"><a class="channel__value" id="email-link" href="#"></a></span>
+          <div class="channel__acts">
+            <button class="btn btn--acid" type="button" id="copy-email" data-i18n="contact.copy">Copiar correo</button>
+            <a class="btn" id="email-write" href="#" data-i18n="contact.write">Escribir un correo</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="channel">
+          <p class="label channel__label" data-i18n="contact.phoneLabel">Teléfono</p>
+          <a class="channel__value" id="phone-link" href="#"></a>
+          <div class="channel__acts">
+            <a class="btn" id="phone-call" href="#" data-i18n="contact.call">Llamar</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact__aside">
+        <!-- Contacto = correspondencia: sello postal con Moky y franja de correo aéreo -->
+<!-- Estampilla con Moky: al tocarla, saluda -->
+<div class="postage deco" data-drag data-act="wave" aria-hidden="true">
+  <span class="scrib scrib--hatch" aria-hidden="true"></span>
+  <div class="postage__in"><div class="postage__pic"><img src="assets/moky/moky-3d.png" alt="" loading="lazy" decoding="async"></div></div>
+  <span class="postage__hi" data-i18n="contact.stampHi">¡Hola!</span>
+</div>
+        <p class="note" aria-hidden="true">
+          <svg class="draw" viewBox="0 0 70 60" style="transform:scaleX(-1) rotate(-30deg)"><path d="M8 54 C 4 30, 20 12, 52 8 M40 2 L 54 8 L 44 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hand" data-i18n="contact.note">si llegaste hasta aquí, ya somos colegas</span>
+        </p>
+        <div class="banana-spot banana-spot--contact" data-banana-spot="contact"></div>
+        <button class="contact__moky" type="button" id="moky-inline" data-i18n-aria="moky.aria" aria-label="Moky, el mono diseñador. Pulsa para escuchar una frase.">
+          <img src="assets/moky/moky-3d.png" alt="" width="826" height="1291" loading="lazy" decoding="async">
+          <p id="moky-inline-say" data-i18n="contact.mokySay" role="status" aria-live="polite"></p>
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p class="label" data-i18n="footer.line">© 2026 Mariana Goncalves · Ideas convertidas en impacto visual</p>
+      <a class="label" href="#top" data-i18n="footer.top">Volver arriba</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- ============================ MOKY EN SU LIANA ============================
+     Desktop: cuelga en un carril propio a la derecha (ningún contenido entra ahí).
+     Móvil: recogido; baja solo para la banana. Se oculta con un caso abierto. -->
+<div id="moky-rig" class="is-off">
+  <div class="moky-pendulum" id="moky-pendulum">
+    <svg class="moky-vine" id="moky-vine" width="160" height="10" viewBox="-80 0 160 10" aria-hidden="true">
+      <path id="vine-outline" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+      <path id="vine-fill" fill="none" stroke="#6E8F2A" stroke-width="3.6" stroke-linecap="round"/>
+      <path id="vine-bark" fill="none" stroke="#A9C94A" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g id="vine-leaves"></g>
+    </svg>
+    <button id="moky-companion" type="button" data-i18n-aria="moky.aria" aria-label="Moky, el mono diseñador. Pulsa para escuchar una frase.">
+      <span class="moky-jump"><img src="assets/moky/moky-3d.png" alt="" width="826" height="1291" draggable="false"></span>
+    </button>
+  </div>
+</div>
+<div id="moky-bubble" role="status" aria-live="polite"><span id="moky-bubble-text"></span></div>
+
+<!-- Bananas (easter egg): app.js pone una en cada [data-banana-spot] -->
+<div class="banana-chip" id="banana-chip" inert>
+  <span class="banana-mini" id="banana-mini"><img src="assets/svg/banana.svg" alt="" draggable="false"></span>
+  <span data-i18n="banana.held">Tienes una banana</span>
+  <button class="give" type="button" id="banana-give" data-i18n="banana.give">Dar a Moky</button>
+</div>
+
+<!-- ============================ CASO DE ESTUDIO ============================ -->
+<div class="case" id="case" aria-hidden="true" inert>
+  <div class="case__backdrop" data-close></div>
+  <article class="case__panel" id="case-panel" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1">
+    <div class="case__bar">
+      <p class="case__crumb"><span>Mariana Goncalves</span><span aria-hidden="true">/</span><b id="case-crumb"></b><span id="case-count"></span></p>
+      <div class="case__tools">
+        <div class="case__lang" role="group" data-i18n-aria="lang.label" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="case__close" type="button" data-close><span data-i18n="case.close">Cerrar</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="case__body" id="case-body"></div>
+  </article>
+</div>
+
+<!-- GSAP es opcional: si el CDN falla, la web funciona igual sin las animaciones decorativas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/content.js?v=r4b" defer></script>
+<script src="assets/js/app.js?v=r4b" defer></script>
+</body>
+</html>

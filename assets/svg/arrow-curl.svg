@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 112" width="262" height="112">
+  <!-- Rayón a mano · biblioteca gráfica de Mariana Goncalves -->
+  <defs><filter id="m" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+  <g filter="url(#m)" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 96 C21.7 91.7 46.3 79.3 60 70 C73.7 60.7 84.7 46.0 96 40 C107.3 34.0 120.7 31.3 128 34 C135.3 36.7 141.7 50.0 140 56 C138.3 62.0 124.0 71.0 118 70 C112.0 69.0 102.0 56.7 104 50 C106.0 43.3 118.0 32.7 130 30 C142.0 27.3 162.0 29.3 176 34 C190.0 38.7 202.3 48.3 214 58 C225.7 67.7 240.7 86.3 246 92"/>
+    <path d="M226 92 L248 94 L244 72"/>
+  </g>
+</svg>
